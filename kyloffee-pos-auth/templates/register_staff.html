@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Registrasi Staff Kyloffee{% endblock %}
+
+{% block content %}
+<main class="page page-auth">
+    <section class="auth-shell">
+        <header class="brand-header register-brand">
+            <a href="{{ url_for('opening') }}" class="brand-logo" aria-label="Kembali ke halaman awal">
+                <span>Kyloffee</span>
+                <img src="{{ url_for('static', filename='assets/logo-coffee.png') }}" alt="Coffee logo">
+            </a>
+            <p>Create Your Account</p>
+        </header>
+
+        <section class="auth-card register-card staff-register-card">
+            {% include "partials/_flash.html" ignore missing %}
+
+            <form method="POST" action="{{ url_for('register_staff') }}" class="auth-form js-auth-form" novalidate>
+                <div class="field-group">
+                    <label for="full_name">Full name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        value="{{ full_name or '' }}"
+                        placeholder="ex: Firda Dewi Amalia"
+                        autocomplete="name"
+                        required
+                    >
+                    <small class="field-error" data-error-for="full_name"></small>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ email or '' }}"
+                        placeholder="dewifirdawork@gmail.com"
+                        autocomplete="email"
+                        required
+                    >
+                    <small class="field-error" data-error-for="email"></small>
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <div class="password-control">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="••••••"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button class="toggle-password" type="button" aria-label="Tampilkan password" data-target="password">
+                            <span class="eye-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    <small class="field-error" data-error-for="password"></small>
+                </div>
+
+                <div class="field-group">
+                    <label for="invitation_code">Invitation Code</label>
+                    <input
+                        type="text"
+                        id="invitation_code"
+                        name="invitation_code"
+                        placeholder="KYLOFFEE-STAFF"
+                        autocomplete="off"
+                        required
+                    >
+                    <small class="field-error" data-error-for="invitation_code"></small>
+                </div>
+
+                <button type="submit" class="primary-btn register-btn">Daftar <span aria-hidden="true">→</span></button>
+            </form>
+
+            <p class="auth-link-text">Sudah punya akun? <a href="{{ url_for('login') }}">Login</a></p>
+        </section>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Kyloffee - Pilih Role{% endblock %}
+
+{% block content %}
+<main class="page page-opening">
+    <section class="opening-wrap">
+        <div class="opening-heading">
+            <h1>Selamat Datang.</h1>
+            <p>Silahkan pilih peran anda untuk memulai sistem<br class="desktop-break"> POS Kyloffee</p>
+        </div>
+
+        <div class="role-grid" aria-label="Pilih role akun">
+            <article class="role-card js-card-link" data-href="{{ url_for('register_owner') }}" tabindex="0" role="link" aria-label="Daftar sebagai Owner">
+                <div>
+                    <h2>Owner</h2>
+                    <p>Buat toko baru dan kelola menu, inventaris, serta staf Anda.</p>
+                </div>
+                <span class="arrow-icon" aria-hidden="true">→</span>
+            </article>
+
+            <article class="role-card js-card-link" data-href="{{ url_for('register_staff') }}" tabindex="0" role="link" aria-label="Daftar sebagai Staff">
+                <div>
+                    <h2>Staff</h2>
+                    <p>Bergabung dengan tim yang sudah ada? Masukkan kode undangan dari Owner Anda.</p>
+                </div>
+                <span class="arrow-icon" aria-hidden="true">→</span>
+            </article>
+        </div>
+
+        <div class="already-account">
+            <span>Sudah punya akun?</span>
+            <a class="small-dashboard-btn" href="{{ url_for('login') }}">MASUK KE DASHBOARD</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

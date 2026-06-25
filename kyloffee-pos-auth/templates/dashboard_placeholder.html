@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Kyloffee{% endblock %}
+
+{% block content %}
+<main class="page page-dashboard">
+    <section class="dashboard-card">
+        {% include "partials/_flash.html" ignore missing %}
+        <div class="dashboard-brand">
+            <img src="{{ url_for('static', filename='assets/logo-coffee.png') }}" alt="Coffee logo">
+            <span>Kyloffee</span>
+        </div>
+        <h1>Dashboard Kyloffee</h1>
+        <p class="dashboard-greeting">Halo, <strong>{{ full_name }}</strong></p>
+        <p class="dashboard-role">Role: <strong>{{ role }}</strong></p>
+        <a href="{{ url_for('logout') }}" class="primary-btn logout-btn">Logout</a>
+    </section>
+</main>
+{% endblock %}
